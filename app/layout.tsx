@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://developer-portfolio-cms-puce.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://developer-portfolio-cms-app.netlify.app"),
   title: {
     default: "Manthan Ank — Full-Stack Engineer & SaaS Architect",
     template: "%s | Manthan Ank",

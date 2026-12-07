@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Built with Next.js App Router for hybrid rendering. Uses gray-matter for local MDX file system resolution and client/server edge caching for GitHub REST endpoints.",
     githubRepo: "https://github.com/manthanank/developer-portfolio-cms",
-    demoUrl: "https://developer-portfolio-cms-puce.vercel.app",
+    demoUrl: "https://developer-portfolio-cms-app.netlify.app",
     slug: "developer-portfolio-cms",
     featured: true,
   },
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "PostgreSQL via Prisma ORM with serializable transactions for inventory decrements. Webhooks verified with cryptographic signatures to ensure zero double-spending.",
     githubRepo: "https://github.com/manthanank/ecommerce-platform",
-    demoUrl: "https://ecommerce-platform-roan-pi.vercel.app",
+    demoUrl: "https://ecommerce-platform-app-nzk9.netlify.app",
     slug: "ecommerce-platform",
     featured: true,
   },
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Supabase PostgreSQL with strict RLS policies ensuring users can only read/write their own financial ledgers. Recharts renders client-side SVG visualizations.",
     githubRepo: "https://github.com/manthanank/personal-finance-dashboard",
-    demoUrl: "https://personal-finance-dashboard-eight-sigma.vercel.app",
+    demoUrl: "https://personal-finance-dashboard-app.netlify.app",
     slug: "personal-finance-dashboard",
     featured: true,
   },
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "TanStack Query handles optimistic cache mutation on drag events, while WebSockets broadcast delta changes to connected team members.",
     githubRepo: "https://github.com/manthanank/project-management-saas",
-    demoUrl: "https://project-management-saas-rouge.vercel.app",
+    demoUrl: "https://project-management-saas-app.netlify.app",
     slug: "project-management-saas",
     featured: true,
   },
@@ -131,7 +131,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Server-Sent Events stream OpenAI completions. Embeddings are stored in pgvector using an HNSW index for sub-50ms semantic search queries.",
     githubRepo: "https://github.com/manthanank/ai-document-assistant",
-    demoUrl: "https://ai-document-assistant-lyart.vercel.app",
+    demoUrl: "https://ai-document-assistant-app-a1nx.netlify.app",
     slug: "ai-document-assistant",
     featured: true,
   },
@@ -154,7 +154,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Next.js Server Actions with Zod validation. Normalized relational schema linking companies, applications, contacts, and interview stages.",
     githubRepo: "https://github.com/manthanank/job-search-tracker",
-    demoUrl: "https://job-search-tracker-lime.vercel.app",
+    demoUrl: "https://job-search-tracker-app.netlify.app",
     slug: "job-search-tracker",
     featured: true,
   },
@@ -177,7 +177,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "WebSockets connection manager decoupled from Next.js server with MongoDB for flexible message document storage and message read receipts.",
     githubRepo: "https://github.com/manthanank/realtime-chat-app",
-    demoUrl: "https://realtime-chat-app-eight-sable.vercel.app",
+    demoUrl: "https://realtime-chat-app-project-81fl.netlify.app",
     slug: "realtime-chat-app",
     featured: true,
   },
@@ -200,7 +200,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Combines Yoga GraphQL on Next.js edge routes with Upstash Redis caching for hot feeds and sliding-window rate limiters.",
     githubRepo: "https://github.com/manthanank/social-media-dashboard",
-    demoUrl: "https://social-media-dashboard-beta-ten.vercel.app",
+    demoUrl: "https://social-media-dashboard-app-cpeq.netlify.app",
     slug: "social-media-dashboard",
     featured: true,
   },
@@ -223,7 +223,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Database row-locking prevents overselling of finite tickets during high-traffic drops. HMAC signatures on QR codes prevent forgery.",
     githubRepo: "https://github.com/manthanank/event-booking-platform",
-    demoUrl: "https://event-booking-platform-ruddy.vercel.app",
+    demoUrl: "https://event-booking-platform-app.netlify.app",
     slug: "event-booking-platform",
     featured: true,
   },
@@ -246,7 +246,7 @@ export const PROJECTS: Project[] = [
     architectureNotes:
       "Adaptive HLS video streaming with chapter navigation. Verifiable SHA-256 credential hashing for accreditation verification.",
     githubRepo: "https://github.com/manthanank/learning-management-system",
-    demoUrl: "https://learning-management-system-lac-rho.vercel.app",
+    demoUrl: "https://learning-management-system-app-wc7b.netlify.app",
     slug: "learning-management-system",
     featured: true,
   },
