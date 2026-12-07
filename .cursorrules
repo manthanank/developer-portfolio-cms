@@ -9,7 +9,7 @@ You are assisting on Manthan Ank's Next.js 15 developer portfolio and full-stack
 - Tailwind CSS
 - Framer Motion
 - gray-matter for MDX processing
-- @vercel/analytics & @vercel/speed-insights
+- Netlify deployment (`@netlify/plugin-nextjs`)
 
 ## Code Conventions
 - Always write type-safe code using TypeScript interfaces.

@@ -250,4 +250,50 @@ export const PROJECTS: Project[] = [
     slug: "learning-management-system",
     featured: true,
   },
+  {
+    id: "gemini-decisions-studio",
+    title: "Gemini Decisions Studio",
+    tagline: "Multimodal decision workbench and deterministic policy router",
+    description:
+      "Interactive multimodal decision-making workbench and deterministic routing engine powered by the Gemini Decisions API (gemini-decision-1), supporting noul, choice, and rubric scoring with zero output tokens.",
+    category: "AI & Data",
+    status: "Production Live",
+    techStack: ["Next.js 15", "TypeScript", "Gemini API", "Tailwind CSS", "Vitest"],
+    features: [
+      "Evaluates 1 to 1,000 closed-ended noul, choice, and score questions in one pass",
+      "Multimodal input composer supporting text, JSON, images, PDFs, audio, and video",
+      "Composable AND/OR deterministic routing rules with evaluation traces",
+      "Built-in deterministic simulator mode and SDK/cURL code generator",
+      "Zero-output-token telemetry and cost estimator",
+    ],
+    architectureNotes:
+      "Built on Next.js 15 App Router using @google/genai v1beta API with strict Zod-style schema validation, deterministic offline fallback simulation, and Netlify edge deployment.",
+    githubRepo: "https://github.com/manthanank/gemini-decisions-studio",
+    demoUrl: "https://gemini-decisions-studio.netlify.app",
+    slug: "gemini-decisions-studio",
+    featured: true,
+  },
+  {
+    id: "blogs",
+    title: "Technical Blog & Engineering Notes",
+    tagline: "Static Astro & MDX engineering blog deployed on GitHub Pages",
+    description:
+      "High-speed personal technical blog publishing guides on Next.js, TypeScript, Angular, Node.js, AI, and Model Context Protocol (MCP) servers with Pagefind search and Satori dynamic OG images.",
+    category: "Full-Stack",
+    status: "Production Live",
+    techStack: ["Astro", "TypeScript", "Tailwind CSS", "MDX", "Pagefind"],
+    features: [
+      "80+ engineering articles spanning full-stack web development and AI workflows",
+      "Static full-text instant search powered by Pagefind",
+      "Dynamic per-post OpenGraph card generation via Satori and Sharp",
+      "RSS feed, sitemap generation, and accessible light/dark themes",
+      "Automated CI and GitHub Pages static deployment pipeline",
+    ],
+    architectureNotes:
+      "Built with Astro Content Collections, remark/rehype callouts, Shiki code highlighting, and static Pagefind search indexing deployed via GitHub Actions to GitHub Pages.",
+    githubRepo: "https://github.com/manthanank/blogs",
+    demoUrl: "https://manthanank.github.io/blogs/",
+    slug: "blogs",
+    featured: false,
+  },
 ];

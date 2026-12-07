@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Sparkles, X, Send, Bot, User, Loader2, MessageSquare } from "lucide-react";
+import { Sparkles, X, Send, Bot, User, Loader2 } from "lucide-react";
 
 interface Message {
   id: string;
@@ -18,7 +18,7 @@ export function AiAssistantModal() {
       id: "initial",
       role: "assistant",
       content:
-        "Hello! I am Manthan's AI Engineering Assistant. Ask me anything about the 10 full-stack projects, architecture decisions, tech stacks, or implementation details!",
+        "Hello! I am Manthan's AI Engineering Assistant. Ask me anything about the 12 portfolio projects, architecture decisions, tech stacks, or implementation details!",
     },
   ]);
 
@@ -31,7 +31,7 @@ export function AiAssistantModal() {
   }, [messages, isOpen]);
 
   const quickPrompts = [
-    "What are the 10 projects?",
+    "What are the 12 projects?",
     "Explain the RAG pipeline",
     "How is Stripe integrated?",
     "What is Manthan's tech stack?",
@@ -66,7 +66,7 @@ export function AiAssistantModal() {
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
-    } catch (err) {
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
@@ -116,7 +116,7 @@ export function AiAssistantModal() {
                     RAG Ready
                   </span>
                 </h4>
-                <p className="text-[11px] text-slate-400">Instant answers about Manthan's projects</p>
+                <p className="text-[11px] text-slate-400">Instant answers about Manthan&apos;s projects</p>
               </div>
             </div>
             <button

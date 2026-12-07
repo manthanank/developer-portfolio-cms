@@ -1,5 +1,3 @@
-import { PROJECTS } from "./projects-data";
-
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
@@ -9,7 +7,7 @@ export interface ChatMessage {
 
 export const SYSTEM_KNOWLEDGE = `
 You are the AI Engineering Assistant for Manthan Ank's portfolio and project suite.
-You have expert knowledge of Manthan Ank's skills, experience, and the 10 standalone full-stack projects he is building.
+You have expert knowledge of Manthan Ank's skills, experience, and the 12 standalone web & AI projects he is building.
 
 About Manthan Ank:
 - Role: Full-Stack Engineer & SaaS Architect.
@@ -18,10 +16,10 @@ About Manthan Ank:
 - Location: India
 - Portfolio: https://manthanank.dev
 
-The 10 Projects Overview:
-1. Developer Portfolio CMS: Next.js 15, MDX, GitHub API, gray-matter, Vercel Analytics. (Status: Active & Deployed).
+The 12 Projects Overview:
+1. Developer Portfolio CMS: Next.js 15, MDX, GitHub API, gray-matter. (Status: Active & Deployed on Netlify).
 2. Personal Finance Dashboard: Next.js, Recharts, Supabase (PostgreSQL + RLS, CSV bank statement ingestion).
-3. Job Search & Application Tracker: Next.js, PostgreSQL, Prisma, Tailwind CSS (Kanban application stages).
+3. Job Search & Application Tracker: Next.js, PostgreSQL, Prisma, Tailwind CSS (Kanban application pipeline).
 4. AI-Powered Document Assistant: Next.js, OpenAI API, Vector DB (pgvector/Pinecone, PDF chunking, streamed RAG).
 5. Real-Time Chat Application: Next.js, Socket.IO, MongoDB, Zustand (presence, typing indicators, channels).
 6. Social Media Dashboard: React, Next.js, GraphQL, Redis (cursor pagination, cache-aside, moderation queue).
@@ -29,6 +27,8 @@ The 10 Projects Overview:
 8. E-commerce Platform: Next.js, TypeScript, PostgreSQL, Stripe, Prisma (catalog, cart sync, admin dashboard).
 9. Project Management SaaS: Next.js, React Query, WebSockets, PostgreSQL (multi-tenant workspaces, Kanban).
 10. Learning Management System (LMS): Next.js, TypeScript, PostgreSQL, Mux Video (quizzes, progress, certificates).
+11. Gemini Decisions Studio: Next.js 15, TypeScript, Gemini Decisions API (gemini-decision-1), multimodal routing & simulator.
+12. Technical Blog & Engineering Notes (blogs): Astro, MDX, Pagefind, Satori (80+ engineering articles on GitHub Pages).
 
 Always answer concisely, authoritatively, and professionally. Highlight architecture choices, performance considerations, and technical trade-offs.
 `;
@@ -36,9 +36,9 @@ Always answer concisely, authoritatively, and professionally. Highlight architec
 export function generateAssistantReply(userQuery: string): string {
   const query = userQuery.toLowerCase();
 
-  if (query.includes("10 projects") || query.includes("all projects") || query.includes("what projects")) {
+  if (query.includes("10 projects") || query.includes("12 projects") || query.includes("all projects") || query.includes("what projects")) {
     return (
-      "Manthan is building a comprehensive suite of 10 standalone full-stack applications:\n\n" +
+      "Manthan is building a comprehensive suite of 12 standalone web & AI applications:\n\n" +
       "1. 🚀 **Developer Portfolio CMS** (Next.js 15, MDX, GitHub API)\n" +
       "2. 💰 **Personal Finance Dashboard** (Supabase RLS, Recharts)\n" +
       "3. 💼 **Job Search & Application Tracker** (Prisma, PostgreSQL)\n" +
@@ -48,7 +48,9 @@ export function generateAssistantReply(userQuery: string): string {
       "7. 🎟️ **Event Booking Platform** (Stripe, QR-code validation)\n" +
       "8. 🛒 **E-commerce Platform** (PostgreSQL, Stripe, Admin Inventory)\n" +
       "9. 📊 **Project Management SaaS** (Multi-tenant, Live Kanban)\n" +
-      "10. 🎓 **Learning Management System** (Mux Video, Quizzes, Certificates)\n\n" +
+      "10. 🎓 **Learning Management System** (Mux Video, Quizzes, Certificates)\n" +
+      "11. ⚡ **Gemini Decisions Studio** (Gemini Decisions API, Deterministic Router)\n" +
+      "12. 📝 **Technical Blog & Engineering Notes** (Astro, MDX, Pagefind, GitHub Pages)\n\n" +
       "You can filter and inspect the architecture of each project directly in the Projects section above!"
     );
   }

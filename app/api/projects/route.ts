@@ -1,5 +1,14 @@
 import { NextResponse } from "next/server";
-import { PROJECTS, Project } from "@/lib/projects-data";
+import { PROJECTS } from "@/lib/projects-data";
+
+interface GitHubRepoSummary {
+  name: string;
+  stargazers_count: number;
+  forks_count: number;
+  pushed_at: string;
+  open_issues_count: number;
+  language: string | null;
+}
 
 export const revalidate = 60; // Cache for 60 seconds
 
@@ -36,7 +45,7 @@ export async function GET() {
         // Map live stats to projects
         enrichedProjects = enrichedProjects.map((p) => {
           const match = liveRepos.find(
-            (r: any) =>
+            (r: GitHubRepoSummary) =>
               r.name.toLowerCase() === p.id.toLowerCase() ||
               r.name.toLowerCase() === p.slug.toLowerCase() ||
               (p.githubRepo && p.githubRepo.toLowerCase().endsWith(`/${r.name.toLowerCase()}`))

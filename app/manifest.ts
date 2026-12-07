@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Manthan Ank — Full-Stack Engineer & SaaS Architect",
     short_name: "ManthanAnk",
-    description: "Portfolio of 10 modern full-stack web applications built with Next.js 15, PostgreSQL, and Stripe.",
+    description: "Portfolio of 12 modern full-stack and AI web applications built with Next.js 15, PostgreSQL, Stripe, and Gemini.",
     start_url: "/",
     display: "standalone",
     background_color: "#030712",

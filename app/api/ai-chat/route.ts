@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       reply,
       timestamp: new Date().toISOString(),
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to process AI chat query." },
       { status: 500 }

@@ -7,7 +7,7 @@ This document provides system context, architectural conventions, and project re
 ## 1. Suite Overview & Standalone Architecture
 All 10 projects are maintained as independent, standalone repositories under `c:\Users\manth\projects/`:
 
-1. `developer-portfolio-cms`: Next.js 15, MDX, GitHub API, gray-matter, Vercel Analytics, Framer Motion. (The central showcase).
+1. `developer-portfolio-cms`: Next.js 15, MDX, GitHub API, gray-matter, Framer Motion. (The central showcase).
 2. `personal-finance-dashboard`: Next.js, Recharts, Supabase (PostgreSQL + RLS, CSV bank statement ingestion).
 3. `job-search-tracker`: Next.js, PostgreSQL, Prisma, Tailwind CSS (Kanban application pipeline).
 4. `ai-document-assistant`: Next.js, OpenAI API, Vector DB (pgvector/Pinecone, PDF chunking, streamed RAG).
@@ -25,9 +25,9 @@ All 10 projects are maintained as independent, standalone repositories under `c:
 - **Framework**: Next.js 15 with App Router (`app/`), React Server Components (RSC) by default, and `'use client'` only where interactive state or event listeners are required.
 - **Language**: Strict TypeScript without `any` overrides.
 - **Data Mutations**: Prefer Next.js Server Actions with runtime schema parsing using `zod`.
-- **Styling**: Tailwind CSS with dark-mode first design tokens, glassmorphic cards, and `@vercel/analytics` instrumentation.
+- **Styling**: Tailwind CSS with dark-mode first design tokens and glassmorphic cards.
 - **Micro-Interactions**: Use `framer-motion` for fluid page transitions, layout animations, and interactive progress bars.
-- **Observability**: Include `@vercel/analytics` and `@vercel/speed-insights` in production builds.
+- **Deployment**: Hosted on Netlify via `@netlify/plugin-nextjs`.
 
 ---
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
-import { ArrowLeft, Calendar, Clock, Tag, Share2, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Tag, CheckCircle2 } from "lucide-react";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -85,6 +85,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Author & Tags */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-800/80">
             <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- External MDX author avatar URL may point to arbitrary host */}
               <img
                 src={post.author.avatar}
                 alt={post.author.name}

@@ -17,6 +17,7 @@ export function GithubStats({ data }: GithubStatsProps) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
         <div className="flex items-center gap-4">
           <div className="h-14 w-14 rounded-2xl overflow-hidden border-2 border-indigo-500/30 shadow-md">
+            {/* eslint-disable-next-line @next/next/no-img-element -- External GitHub avatar URL */}
             <img
               src={profile.avatarUrl}
               alt={profile.name}

@@ -128,8 +128,19 @@ export async function getGitHubData(): Promise<GitHubData> {
       htmlUrl: rawProfile.html_url,
     };
 
+    interface RawGitHubRepo {
+      id: number;
+      name: string;
+      description: string | null;
+      html_url: string;
+      stargazers_count: number;
+      forks_count: number;
+      language: string | null;
+      updated_at: string;
+    }
+
     const repos: GitHubRepo[] = Array.isArray(rawRepos)
-      ? rawRepos.map((r: any) => ({
+      ? rawRepos.map((r: RawGitHubRepo) => ({
           id: r.id,
           name: r.name,
           description: r.description,

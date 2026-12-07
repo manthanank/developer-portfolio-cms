@@ -13,7 +13,6 @@ import {
   Menu,
   X,
   Terminal,
-  User,
   LogOut,
   LogIn,
   Repeat,

@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AiAssistantModal } from "@/components/AiAssistantModal";
 import { AuthProvider } from "@/context/AuthContext";
 
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
   description:
-    "Portfolio and technical showcase of 10 modern full-stack projects built with Next.js 15, TypeScript, PostgreSQL, Stripe, WebSockets, and AI Document Intelligence.",
+    "Portfolio and technical showcase of 12 modern full-stack, AI, and web publishing projects built with Next.js 15, Astro, TypeScript, PostgreSQL, Stripe, WebSockets, and Gemini/OpenAI APIs.",
   keywords: [
     "Full-Stack Engineer",
     "Next.js 15",
@@ -49,7 +47,7 @@ export const metadata: Metadata = {
     siteName: "Manthan Ank Portfolio CMS",
     title: "Manthan Ank — Full-Stack Engineer & SaaS Architect",
     description:
-      "Explore 10 production-grade full-stack web applications, technical deep-dives, and system designs.",
+      "Explore 12 production-grade web applications, technical deep-dives, and system designs.",
     images: [
       {
         url: "/og-image.png",
@@ -63,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Manthan Ank — Full-Stack Engineer",
     description:
-      "10 modern full-stack web applications built with Next.js, TypeScript, PostgreSQL, Stripe, and AI.",
+      "12 modern full-stack web applications built with Next.js, TypeScript, PostgreSQL, Stripe, and AI.",
   },
   robots: {
     index: true,
@@ -122,8 +120,6 @@ export default function RootLayout({
           <Footer />
           <AiAssistantModal />
         </AuthProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

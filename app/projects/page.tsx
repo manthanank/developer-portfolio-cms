@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { PROJECTS, Project } from "@/lib/projects-data";
 import { ProjectCard } from "@/components/ProjectCard";
-import { Search, FolderGit2, Sparkles, Filter, CheckCircle2, ChevronRight, Github, Radio, RefreshCw } from "lucide-react";
+import { Search, FolderGit2, Sparkles, Radio } from "lucide-react";
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>(PROJECTS);
@@ -62,11 +62,11 @@ export default function ProjectsPage() {
             )}
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            10 Full-Stack Applications
+            {projects.length} Web & AI Applications
           </h1>
           <p className="mt-3 text-base text-slate-400 max-w-2xl leading-relaxed">
-            A comprehensive catalog of 10 standalone web applications covering modern SaaS, AI document
-            intelligence, real-time collaboration, and fintech dashboards.
+            A comprehensive catalog of {projects.length} standalone applications covering modern SaaS, Gemini decision
+            routing, AI document intelligence, real-time collaboration, fintech dashboards, and technical publishing.
           </p>
         </div>
 

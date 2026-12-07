@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Github, Twitter, Linkedin, Heart, Terminal } from "lucide-react";
+import { Github, Twitter, Linkedin, Terminal } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();

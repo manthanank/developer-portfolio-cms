@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Project } from "@/lib/projects-data";
-import { ExternalLink, Github, ChevronDown, ChevronUp, Layers, CheckCircle2, Sparkles, Star, GitFork, Radio } from "lucide-react";
+import { ExternalLink, Github, ChevronDown, ChevronUp, Layers, CheckCircle2, Star, GitFork, Radio } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;

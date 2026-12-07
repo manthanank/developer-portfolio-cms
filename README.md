@@ -2,9 +2,11 @@
 
 > Dynamic portfolio, MDX technical blog, and GitHub API dashboard built with Next.js 15, TypeScript, Tailwind CSS, and gray-matter.
 
+**Live Demo:** [https://developer-portfolio-cms-app.netlify.app](https://developer-portfolio-cms-app.netlify.app)
+
 ## 🚀 Features
 
-- **Dynamic Project Directory**: Features all 10 projects from the full-stack suite with category filters (Full-Stack, AI & Data, Real-Time, SaaS & Enterprise) and architecture disclosure cards.
+- **Dynamic Project Directory**: Features all 12 projects across the portfolio suite (10 full-stack Next.js apps, `gemini-decisions-studio`, and `blogs`) with category filters (Full-Stack, AI & Data, Real-Time, SaaS & Enterprise) and architecture disclosure cards.
 - **MDX Technical Blog**: Markdown & MDX blogging engine with frontmatter parsing, reading time estimates, syntax highlighting, and SEO tags.
 - **Live GitHub Sync**: REST API endpoint (`/api/github`) fetching live user profile metrics, repositories, stars, and activity with graceful fallbacks.
 - **Contact Inquiry System**: API endpoint (`/api/contact`) with validation, client-side loading/feedback states, and inquiry logging.
@@ -18,12 +20,13 @@
 - **Styling**: Tailwind CSS, PostCSS, Lucide Icons
 - **Content Engine**: gray-matter (MDX)
 - **API**: Next.js Edge / Node Route Handlers
+- **Deployment**: Netlify (`@netlify/plugin-nextjs`)
 
 ## 📦 Getting Started
 
 1. Navigate to the project directory:
    ```bash
-   cd c:\Users\manth\projects\developer-portfolio-cms
+   cd developer-portfolio-cms
    ```
 
 2. Install dependencies:

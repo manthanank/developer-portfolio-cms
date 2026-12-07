@@ -8,10 +8,9 @@ import {
   Cpu,
   Cloud,
   Radio,
-  CheckCircle2,
   Sparkles,
-  Layers,
   Zap,
+  type LucideIcon,
 } from "lucide-react";
 
 interface Skill {
@@ -24,7 +23,7 @@ interface Skill {
 interface SkillCategory {
   id: string;
   name: string;
-  icon: any;
+  icon: LucideIcon;
   description: string;
   skills: Skill[];
 }

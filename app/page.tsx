@@ -71,7 +71,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>10 Production-Ready Full-Stack Applications</span>
+                <span>{projects.length} Production-Ready Applications</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
@@ -83,8 +83,8 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-                Welcome to my engineering hub. Here you will find an interconnected suite of 10 standalone
-                web applications built with <strong>Next.js 15, TypeScript, PostgreSQL, Stripe, WebSockets, and AI Document Intelligence</strong>.
+                Welcome to my engineering hub. Here you will find an interconnected suite of {projects.length}{" "}
+                standalone web applications built with <strong>Next.js 15, Astro, TypeScript, PostgreSQL, Stripe, WebSockets, and AI Intelligence</strong>.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -93,7 +93,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-all"
                 >
                   <FolderGit2 className="h-4 w-4" />
-                  <span>Explore All 10 Projects</span>
+                  <span>Explore All {projects.length} Projects</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
@@ -108,8 +108,8 @@ export default function HomePage() {
               {/* Quick stats pills */}
               <div className="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg">
                 <div>
-                  <div className="text-2xl font-bold font-mono text-white">10</div>
-                  <div className="text-xs text-slate-400">Target Projects</div>
+                  <div className="text-2xl font-bold font-mono text-white">{projects.length}</div>
+                  <div className="text-xs text-slate-400">Live Projects</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold font-mono text-indigo-400">100%</div>
@@ -143,40 +143,40 @@ export default function HomePage() {
 
                 {/* Code Body */}
                 <div className="p-5 font-mono text-xs text-slate-300 leading-relaxed overflow-x-auto space-y-2">
-                  <div className="text-slate-500">// 10 Standalone Full-Stack Applications</div>
+                  <div className="text-slate-500">{"// 12 Standalone Full-Stack & AI Applications"}</div>
                   <div>
                     <span className="text-indigo-400">const</span>{" "}
                     <span className="text-purple-300">stack</span> = &#123;
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-400">framework:</span>{" "}
-                    <span className="text-emerald-300">'Next.js 15 (App Router)'</span>,
+                    <span className="text-emerald-300">{"'Next.js 15 (App Router)'"}</span>,
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-400">database:</span>{" "}
-                    <span className="text-emerald-300">'PostgreSQL + Prisma / Supabase'</span>,
+                    <span className="text-emerald-300">{"'PostgreSQL + Prisma / Supabase'"}</span>,
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-400">payments:</span>{" "}
-                    <span className="text-emerald-300">'Stripe Connect & Webhooks'</span>,
+                    <span className="text-emerald-300">{"'Stripe Connect & Webhooks'"}</span>,
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-400">realTime:</span>{" "}
-                    <span className="text-emerald-300">'WebSockets & Socket.IO'</span>,
+                    <span className="text-emerald-300">{"'WebSockets & Socket.IO'"}</span>,
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-400">intelligence:</span>{" "}
-                    <span className="text-emerald-300">'OpenAI + pgvector RAG'</span>,
+                    <span className="text-emerald-300">{"'OpenAI + pgvector RAG'"}</span>,
                   </div>
                   <div>&#125;;</div>
                   <div className="pt-2 text-indigo-300">
                     export default async function runSuite() &#123;
                   </div>
                   <div className="pl-4 text-slate-400">
-                    console.log(<span className="text-emerald-300">"Starting with 01. Portfolio CMS"</span>);
+                    console.log(<span className="text-emerald-300">{'"Starting with 01. Portfolio CMS"'}</span>);
                   </div>
                   <div className="pl-4 text-emerald-400">
-                    return &#123; ready: true, status: 'scaffolded' &#125;;
+                    return &#123; ready: true, status: {"'scaffolded'"} &#125;;
                   </div>
                   <div>&#125;</div>
                 </div>
@@ -194,7 +194,7 @@ export default function HomePage() {
               <div className="flex items-center gap-2 mb-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-400">
                   <FolderGit2 className="h-4 w-4" />
-                  <span>The 10-Project Portfolio</span>
+                  <span>The {projects.length}-Project Portfolio</span>
                 </div>
                 {isLiveSync && (
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
