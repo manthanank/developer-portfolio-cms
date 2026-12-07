@@ -4,8 +4,7 @@ import { GET as getGithub } from "../app/api/github/route";
 
 describe("Developer Portfolio CMS API Routes", () => {
   it("GET /api/projects returns portfolio projects", async () => {
-    const req = new Request("http://localhost:3000/api/projects");
-    const res = await getProjects(req);
+    const res = await getProjects();
     expect(res.status).toBe(200);
 
     const data = await res.json();
