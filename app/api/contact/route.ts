@@ -17,22 +17,38 @@ function isUsableValue(val: string | undefined): boolean {
   return Boolean(trimmed && !trimmed.includes("your_") && !trimmed.includes("placeholder"));
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminToken = process.env.CONTACT_ADMIN_TOKEN;
+  const authHeader = request.headers.get("authorization");
+  const isAuthorized = Boolean(
+    isUsableValue(adminToken) && authHeader === `Bearer ${adminToken}`
+  );
+
   return NextResponse.json({
     success: true,
     count: recentInquiries.length,
-    inquiries: recentInquiries,
+    ...(isAuthorized ? { inquiries: recentInquiries } : {}),
   });
 }
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, subject, message } = body;
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: "Name, email, and message are required fields." },
+        { status: 400 }
+      );
+    }
+
+    if (name.length > 120 || email.length > 254 || subject.length > 200 || message.length > 5000) {
+      return NextResponse.json(
+        { error: "Input exceeds maximum allowed character length." },
         { status: 400 }
       );
     }
@@ -46,12 +62,12 @@ export async function POST(request: Request) {
     }
 
     const inquiry: ContactInquiryRecord = {
-      id: `inq_${Date.now()}`,
+      id: `inq_${crypto.randomUUID()}`,
       timestamp: new Date().toISOString(),
-      name: String(name).trim(),
-      email: String(email).trim(),
-      subject: String(subject || "Portfolio Inquiry").trim(),
-      message: String(message).trim(),
+      name,
+      email,
+      subject: subject || "Portfolio Inquiry",
+      message,
     };
 
     recentInquiries.unshift(inquiry);

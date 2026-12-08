@@ -27,11 +27,14 @@ export default function HomePage() {
 
   useEffect(() => {
     fetch("/api/projects")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (data.projects && Array.isArray(data.projects)) {
           setProjects(data.projects);
-          setIsLiveSync(data.dataSource?.includes("GitHub"));
+          setIsLiveSync(Boolean(data.dataSource?.includes("GitHub")));
         }
       })
       .catch((err) => console.warn("Failed to fetch live projects API:", err));
@@ -240,7 +243,7 @@ export default function HomePage() {
               System Architecture & Tech Radar
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              The modern technologies and design patterns powering the entire 10-project portfolio.
+              The modern technologies and design patterns powering the entire {projects.length}-project portfolio.
             </p>
           </div>
 

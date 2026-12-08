@@ -31,13 +31,13 @@ export function Footer() {
                 <Link href="/" className="hover:text-indigo-400 transition-colors">Overview</Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-indigo-400 transition-colors">All 10 Projects</Link>
+                <Link href="/projects" className="hover:text-indigo-400 transition-colors">All 12 Projects</Link>
               </li>
               <li>
                 <Link href="/blog" className="hover:text-indigo-400 transition-colors">Technical Blog</Link>
               </li>
               <li>
-                <Link href="#contact" className="hover:text-indigo-400 transition-colors">Contact Inquiries</Link>
+                <Link href="/#contact" className="hover:text-indigo-400 transition-colors">Contact Inquiries</Link>
               </li>
             </ul>
           </div>
@@ -56,16 +56,16 @@ export function Footer() {
                 <Github className="h-4 w-4" />
               </a>
               <a
-                href="https://twitter.com"
+                href="https://x.com/manthan_ank"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all"
-                aria-label="Twitter Profile"
+                aria-label="X (Twitter) Profile"
               >
                 <Twitter className="h-4 w-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/manthanank"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all"

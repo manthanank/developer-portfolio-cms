@@ -14,12 +14,17 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     fetch("/api/projects")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (data.projects && Array.isArray(data.projects)) {
           setProjects(data.projects);
-          setIsLiveSync(data.dataSource?.includes("GitHub"));
-          setLastSyncTime(new Date(data.lastSyncedAt).toLocaleTimeString());
+          setIsLiveSync(Boolean(data.dataSource?.includes("GitHub")));
+          if (data.lastSyncedAt) {
+            setLastSyncTime(new Date(data.lastSyncedAt).toLocaleTimeString());
+          }
         }
       })
       .catch((err) => console.warn("Failed to fetch live projects API:", err));

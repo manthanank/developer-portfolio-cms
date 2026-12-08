@@ -30,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }[project.category];
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-md transition-all duration-300 hover:border-slate-700 hover:bg-slate-900/80 hover:shadow-xl hover:shadow-indigo-500/5">
+    <div id={project.slug} className="group relative flex flex-col rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-md transition-all duration-300 hover:border-slate-700 hover:bg-slate-900/80 hover:shadow-xl hover:shadow-indigo-500/5">
       {/* Top badges */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${categoryColor}`}>

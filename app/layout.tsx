@@ -50,7 +50,7 @@ export const metadata: Metadata = {
       "Explore 12 production-grade web applications, technical deep-dives, and system designs.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Manthan Ank — Full-Stack Engineer Portfolio",
@@ -62,6 +62,7 @@ export const metadata: Metadata = {
     title: "Manthan Ank — Full-Stack Engineer",
     description:
       "12 modern full-stack web applications built with Next.js, TypeScript, PostgreSQL, Stripe, and AI.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -89,8 +90,8 @@ export default function RootLayout({
     jobTitle: "Full-Stack Software Engineer",
     sameAs: [
       "https://github.com/manthanank",
-      "https://twitter.com",
-      "https://linkedin.com",
+      "https://x.com/manthan_ank",
+      "https://www.linkedin.com/in/manthanank",
     ],
     knowsAbout: [
       "Next.js",
@@ -110,7 +111,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">

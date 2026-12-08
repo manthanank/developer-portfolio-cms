@@ -43,11 +43,138 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const allPosts = getAllPosts();
+  const postIdx = allPosts.findIndex((p) => p.slug === slug);
+  const post = postIdx >= 0 ? allPosts[postIdx] : getPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
+
+  const nextPost =
+    allPosts.length > 1 && postIdx >= 0
+      ? allPosts[(postIdx + 1) % allPosts.length]
+      : null;
+
+  type ContentBlock =
+    | { kind: "h2"; text: string }
+    | { kind: "h3"; text: string }
+    | { kind: "code"; language: string; code: string }
+    | { kind: "list"; ordered: boolean; items: string[] }
+    | { kind: "p"; text: string };
+
+  const parseMarkdownBlocks = (raw: string): ContentBlock[] => {
+    const lines = raw.replace(/\r\n/g, "\n").split("\n");
+    const blocks: ContentBlock[] = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      if (trimmed.startsWith("```")) {
+        const language = trimmed.slice(3).trim() || "text";
+        const codeLines: string[] = [];
+        i += 1;
+        while (i < lines.length && !lines[i].trim().startsWith("```")) {
+          codeLines.push(lines[i]);
+          i += 1;
+        }
+        i += 1; // skip closing fence
+        blocks.push({ kind: "code", language, code: codeLines.join("\n") });
+        continue;
+      }
+
+      if (trimmed.startsWith("## ")) {
+        blocks.push({ kind: "h2", text: trimmed.slice(3).trim() });
+        i += 1;
+        continue;
+      }
+
+      if (trimmed.startsWith("### ")) {
+        blocks.push({ kind: "h3", text: trimmed.slice(4).trim() });
+        i += 1;
+        continue;
+      }
+
+      if (/^(\d+\.\s+|[-*]\s+)/.test(trimmed)) {
+        const ordered = /^\d+\.\s+/.test(trimmed);
+        const items: string[] = [];
+        while (i < lines.length && /^(\d+\.\s+|[-*]\s+)/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^(\d+\.\s+|[-*]\s+)/, ""));
+          i += 1;
+        }
+        blocks.push({ kind: "list", ordered, items });
+        continue;
+      }
+
+      const paraLines: string[] = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !lines[i].trim().startsWith("```") &&
+        !lines[i].trim().startsWith("## ") &&
+        !lines[i].trim().startsWith("### ") &&
+        !/^(\d+\.\s+|[-*]\s+)/.test(lines[i].trim())
+      ) {
+        paraLines.push(lines[i].trim());
+        i += 1;
+      }
+      blocks.push({ kind: "p", text: paraLines.join(" ") });
+    }
+
+    return blocks;
+  };
+
+  const renderInline = (text: string): React.ReactNode[] => {
+    const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+    return tokens.map((tok, idx) => {
+      if (tok.startsWith("`") && tok.endsWith("`") && tok.length >= 2) {
+        return (
+          <code
+            key={idx}
+            className="rounded bg-slate-900 border border-slate-800 px-1.5 py-0.5 font-mono text-[13px] text-indigo-300"
+          >
+            {tok.slice(1, -1)}
+          </code>
+        );
+      }
+      if (tok.startsWith("**") && tok.endsWith("**") && tok.length >= 4) {
+        return (
+          <strong key={idx} className="font-semibold text-white">
+            {tok.slice(2, -2)}
+          </strong>
+        );
+      }
+      const linkMatch = tok.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+|\/[^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, href] = linkMatch;
+        return href.startsWith("/") ? (
+          <Link key={idx} href={href} className="text-indigo-400 hover:text-indigo-300 underline">
+            {label}
+          </Link>
+        ) : (
+          <a
+            key={idx}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-400 hover:text-indigo-300 underline"
+          >
+            {label}
+          </a>
+        );
+      }
+      return tok;
+    });
+  };
+
+  const blocks = parseMarkdownBlocks(post.content);
 
   return (
     <article className="py-16 md:py-24">
@@ -113,55 +240,60 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Post Content */}
         <div className="pt-8 text-slate-300 text-base leading-relaxed space-y-6">
-          {post.content.split("\n\n").map((block, idx) => {
-            const trimmed = block.trim();
-            if (trimmed.startsWith("## ")) {
+          {blocks.map((block, idx) => {
+            if (block.kind === "h2") {
               return (
                 <h2 key={idx} className="text-2xl font-bold text-white mt-10 mb-4 pb-2 border-b border-slate-800">
-                  {trimmed.replace(/^## /, "")}
+                  {renderInline(block.text)}
                 </h2>
               );
             }
-            if (trimmed.startsWith("### ")) {
+            if (block.kind === "h3") {
               return (
                 <h3 key={idx} className="text-xl font-bold text-indigo-300 mt-6 mb-2">
-                  {trimmed.replace(/^### /, "")}
+                  {renderInline(block.text)}
                 </h3>
               );
             }
-            if (trimmed.startsWith("```")) {
-              const codeLines = trimmed.split("\n");
-              const language = codeLines[0].replace("```", "") || "typescript";
-              const code = codeLines.slice(1, -1).join("\n");
+            if (block.kind === "code") {
               return (
                 <div key={idx} className="my-6 rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs overflow-x-auto text-slate-200">
                   <div className="flex justify-between items-center pb-2 mb-2 border-b border-slate-800/80 text-[11px] text-slate-500 font-mono">
-                    <span>{language}</span>
+                    <span>{block.language}</span>
                     <span className="text-emerald-400">code snippet</span>
                   </div>
                   <pre className="!bg-transparent !p-0 !border-0">
-                    <code>{code}</code>
+                    <code>{block.code}</code>
                   </pre>
                 </div>
               );
             }
-            if (trimmed.startsWith("1. ") || trimmed.startsWith("- ")) {
-              const items = trimmed.split("\n");
-              return (
+            if (block.kind === "list") {
+              return block.ordered ? (
+                <ol key={idx} className="space-y-2.5 my-4 pl-1">
+                  {block.items.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-slate-300">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 border border-indigo-500/30 font-mono text-[11px] font-bold text-indigo-300 mt-0.5">
+                        {i + 1}
+                      </span>
+                      <span>{renderInline(item)}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
                 <ul key={idx} className="space-y-2 my-4 pl-4">
-                  {items.map((item, i) => (
+                  {block.items.map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-slate-300">
                       <CheckCircle2 className="h-4 w-4 text-indigo-400 shrink-0 mt-1" />
-                      <span>{item.replace(/^\d+\.\s+|^-\s+/, "")}</span>
+                      <span>{renderInline(item)}</span>
                     </li>
                   ))}
                 </ul>
               );
             }
-
             return (
               <p key={idx} className="text-slate-300 leading-relaxed">
-                {trimmed}
+                {renderInline(block.text)}
               </p>
             );
           })}
@@ -171,11 +303,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <footer className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
           <div>Published in Manthan Ank Architecture Notes</div>
           <Link
-            href="/blog"
+            href={nextPost ? `/blog/${nextPost.slug}` : "/blog"}
             className="text-indigo-400 hover:text-indigo-300 flex items-center gap-1"
           >
-            <span>Read Next Post</span>
-            <ArrowLeft className="h-3.5 w-3.5 rotate-180" />
+            <span>{nextPost ? `Next: ${nextPost.title}` : "Back to All Articles"}</span>
+            <ArrowLeft className="h-3.5 w-3.5 rotate-180 shrink-0" />
           </Link>
         </footer>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -26,12 +26,31 @@ export function Navbar() {
   const { user, isAuthenticated, login, logout, switchRole, toggleDraftMode } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setUserDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setUserDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [userDropdownOpen]);
 
   const navLinks = [
     { name: "Overview", href: "/", icon: Terminal },
     { name: "Projects", href: "/projects", icon: FolderGit2 },
     { name: "Blog / Notes", href: "/blog", icon: BookOpen },
-    { name: "Contact", href: "#contact", icon: Mail },
+    { name: "Contact", href: "/#contact", icon: Mail },
   ];
 
   return (
@@ -58,7 +77,10 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
             const Icon = link.icon;
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : !link.href.startsWith("/#") && pathname.startsWith(link.href);
             return (
               <Link
                 key={link.name}
@@ -79,9 +101,12 @@ export function Navbar() {
         {/* Action button & User Dropdown */}
         <div className="hidden lg:flex items-center gap-3">
           {/* User Session Dropdown */}
-          <div className="relative">
+          <div className="relative" ref={dropdownRef}>
             {isAuthenticated && user ? (
               <button
+                type="button"
+                aria-expanded={userDropdownOpen}
+                aria-haspopup="menu"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 className="flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-1.5 rounded-xl border border-slate-800 bg-slate-900 hover:border-slate-700 transition cursor-pointer"
               >
@@ -183,12 +208,12 @@ export function Navbar() {
             <Github className="h-4 w-4" />
             <span>GitHub</span>
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium shadow-md shadow-indigo-600/20 transition-all"
           >
             Get In Touch
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu trigger */}

@@ -27,7 +27,7 @@ const DEMO_OWNER: UserSession = {
   email: "manthan@devfolio.dev",
   role: "Portfolio Owner",
   tier: "Lead Architect / CMS Admin",
-  avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+  avatarUrl: "https://avatars.githubusercontent.com/u/72120015?v=4",
   isDraftMode: true,
 };
 
@@ -50,20 +50,34 @@ const AuthContext = createContext<AuthContextType>({
   toggleDraftMode: () => {},
 });
 
+function safeReadSession(): UserSession | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const saved = window.localStorage.getItem("devfolio_auth_session");
+    return saved ? (JSON.parse(saved) as UserSession) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeWriteSession(session: UserSession | null) {
+  if (typeof window === "undefined") return;
+  try {
+    if (session) {
+      window.localStorage.setItem("devfolio_auth_session", JSON.stringify(session));
+    } else {
+      window.localStorage.removeItem("devfolio_auth_session");
+    }
+  } catch {
+    // Ignore storage quota or private-mode access errors
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserSession | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem("devfolio_auth_session");
-    if (saved) {
-      try {
-        setUser(JSON.parse(saved));
-      } catch {
-        setUser(DEMO_OWNER);
-      }
-    } else {
-      setUser(DEMO_OWNER);
-    }
+    setUser(safeReadSession() ?? DEMO_OWNER);
   }, []);
 
   const login = (email: string, name?: string, role: "Portfolio Owner" | "Guest Reviewer" = "Portfolio Owner") => {
@@ -77,18 +91,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isDraftMode: role === "Portfolio Owner",
     };
     setUser(newUser);
-    localStorage.setItem("devfolio_auth_session", JSON.stringify(newUser));
+    safeWriteSession(newUser);
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("devfolio_auth_session");
+    safeWriteSession(null);
   };
 
   const switchRole = () => {
     setUser((prev) => {
       const next = prev?.role === "Guest Reviewer" ? DEMO_OWNER : DEMO_GUEST;
-      localStorage.setItem("devfolio_auth_session", JSON.stringify(next));
+      safeWriteSession(next);
       return next;
     });
   };
@@ -97,7 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser((prev) => {
       if (!prev) return null;
       const updated = { ...prev, isDraftMode: !prev.isDraftMode };
-      localStorage.setItem("devfolio_auth_session", JSON.stringify(updated));
+      safeWriteSession(updated);
       return updated;
     });
   };
