@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 interface ContactInquiryRecord {
   id: string;
@@ -17,6 +18,10 @@ function isUsableValue(val: string | undefined): boolean {
   return Boolean(trimmed && !trimmed.includes("your_") && !trimmed.includes("placeholder"));
 }
 
+function sanitizeHeaderText(val: string): string {
+  return val.replace(/[\r\n]+/g, " ").trim();
+}
+
 export async function GET(request: Request) {
   const adminToken = process.env.CONTACT_ADMIN_TOKEN;
   const authHeader = request.headers.get("authorization");
@@ -33,10 +38,32 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(`contact:${ip}`, 5, 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many submissions. Please wait a minute and try again." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSec) },
+        }
+      );
+    }
+
     const body = await request.json();
-    const name = typeof body?.name === "string" ? body.name.trim() : "";
-    const email = typeof body?.email === "string" ? body.email.trim() : "";
-    const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
+
+    // Honeypot check: automated bots commonly populate hidden URL fields.
+    const honeypot = typeof body?.website === "string" ? body.website.trim() : "";
+    if (honeypot) {
+      return NextResponse.json(
+        { error: "Spam check failed." },
+        { status: 400 }
+      );
+    }
+
+    const name = typeof body?.name === "string" ? sanitizeHeaderText(body.name) : "";
+    const email = typeof body?.email === "string" ? sanitizeHeaderText(body.email) : "";
+    const subject = typeof body?.subject === "string" ? sanitizeHeaderText(body.subject) : "";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
 
     if (!name || !email || !message) {
@@ -83,9 +110,10 @@ export async function POST(request: Request) {
             "Content-Type": "application/json",
             Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           },
+          signal: AbortSignal.timeout(8000),
           body: JSON.stringify({
             from: process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>",
-            to: [process.env.CONTACT_TO_EMAIL || "contact@manthanank.dev"],
+            to: [process.env.CONTACT_TO_EMAIL || "manthan.ank46@gmail.com"],
             reply_to: inquiry.email,
             subject: `[Portfolio] ${inquiry.subject}`,
             text: `From: ${inquiry.name} <${inquiry.email}>\n\n${inquiry.message}`,
@@ -102,12 +130,23 @@ export async function POST(request: Request) {
         const res = await fetch(process.env.CONTACT_WEBHOOK_URL as string, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(8000),
           body: JSON.stringify(inquiry),
         });
         if (res.ok) deliveredChannels.push("webhook");
       } catch (err) {
         console.warn("[Contact API] Webhook delivery skipped:", (err as Error).message);
       }
+    }
+
+    if (process.env.NODE_ENV === "production" && deliveredChannels.length === 0) {
+      return NextResponse.json(
+        {
+          error:
+            "Contact delivery is currently offline. Please email manthan.ank46@gmail.com or visit manthanank.dev/contact.",
+        },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({
@@ -124,4 +163,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

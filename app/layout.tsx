@@ -4,6 +4,13 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AiAssistantModal } from "@/components/AiAssistantModal";
 import { AuthProvider } from "@/context/AuthContext";
+import {
+  GITHUB_PROFILE_URL,
+  LINKEDIN_PROFILE_URL,
+  PRIMARY_PORTFOLIO_URL,
+  SITE_URL,
+  X_PROFILE_URL,
+} from "@/lib/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -12,7 +19,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://developer-portfolio-cms-app.netlify.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Manthan Ank — Full-Stack Engineer & SaaS Architect",
     template: "%s | Manthan Ank",
@@ -38,12 +48,12 @@ export const metadata: Metadata = {
     "RAG",
     "OpenAI",
   ],
-  authors: [{ name: "Manthan Ank", url: "https://github.com/manthanank" }],
-  creator: "Manthan Ank",
+  authors: [{ name: "Manthan Ankolekar", url: PRIMARY_PORTFOLIO_URL }],
+  creator: "Manthan Ankolekar",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://manthanank.dev",
+    url: SITE_URL,
     siteName: "Manthan Ank Portfolio CMS",
     title: "Manthan Ank — Full-Stack Engineer & SaaS Architect",
     description:
@@ -85,13 +95,15 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Manthan Ank",
-    url: "https://github.com/manthanank",
+    name: "Manthan Ankolekar",
+    alternateName: "Manthan Ank",
+    url: PRIMARY_PORTFOLIO_URL,
     jobTitle: "Full-Stack Software Engineer",
     sameAs: [
-      "https://github.com/manthanank",
-      "https://x.com/manthan_ank",
-      "https://www.linkedin.com/in/manthanank",
+      PRIMARY_PORTFOLIO_URL,
+      GITHUB_PROFILE_URL,
+      X_PROFILE_URL,
+      LINKEDIN_PROFILE_URL,
     ],
     knowsAbout: [
       "Next.js",

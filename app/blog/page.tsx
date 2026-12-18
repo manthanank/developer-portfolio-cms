@@ -8,6 +8,9 @@ export const metadata = {
   title: "Technical Notes & Architecture Blog",
   description:
     "Engineering deep-dives into Next.js 15, PostgreSQL schemas, RAG vector pipelines, and real-time WebSocket state machines.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default function BlogPage() {

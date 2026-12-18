@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = ".next"
 
+[build.environment]
+  NEXT_PUBLIC_SITE_URL = "https://developer-portfolio-cms-app.netlify.app"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 

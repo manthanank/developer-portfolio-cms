@@ -9,6 +9,7 @@ export function ContactForm() {
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -33,7 +34,7 @@ export function ContactForm() {
       }
 
       setStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
     } catch (err: unknown) {
       setStatus("error");
       setErrorMessage(err instanceof Error ? err.message : "An unexpected error occurred. Please try again.");
@@ -63,6 +64,18 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input
+              type="text"
+              id="website"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={formData.website}
+              onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+            />
+          </div>
           {status === "error" && (
             <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 flex items-center gap-2 text-rose-300 text-xs">
               <AlertCircle className="h-4 w-4 shrink-0" />

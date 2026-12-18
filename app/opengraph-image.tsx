@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>12 Production Web &amp; AI Projects</span>
-          <span>github.com/manthanank</span>
+          <span>manthanank.dev • github.com/manthanank</span>
         </div>
       </div>
     ),
